@@ -11,6 +11,37 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Run the project in the configured Codespace
+
+The dev container provides Python 3.10 on Debian Bullseye. The project
+dependencies are installed in the `/home/vscode/venv` virtual environment,
+and VS Code is configured to use
+`/home/vscode/venv/bin/python`.
+
+When the Codespace finishes attaching, Uvicorn starts automatically with:
+
+```bash
+/home/vscode/venv/bin/uvicorn --host 0.0.0.0 main:app --reload
+```
+
+Port `8000` is forwarded as a private Codespace port. The Codespace opens its
+Application preview automatically, or you can open port `8000` from the
+**Ports** panel.
+
+The `/countries/{country}` endpoint lists the cities available for a country.
+For example, `Spain` returns the only configured city:
+
+```text
+GET /countries/Spain
+["Seville"]
+```
+
+Run the existing test suite from the repository root with:
+
+```bash
+pytest
+```
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
